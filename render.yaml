@@ -4,10 +4,14 @@ services:
   - type: web
     name: hospital-frontend
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm install --legacy-peer-deps && npm run build
     staticPublishPath: ./dist
+    routes:
+      # Single-page app: serve index.html for client-side routes on refresh.
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       # Point the built app at the already-deployed backend API.
       - key: VITE_API_URL

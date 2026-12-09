@@ -5,7 +5,7 @@ services:
     name: hospital-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm install --legacy-peer-deps && npm run build
+    buildCommand: npm install && npm run build
     staticPublishPath: ./dist
     routes:
       # Single-page app: serve index.html for client-side routes on refresh.

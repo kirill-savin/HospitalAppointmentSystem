@@ -4,7 +4,8 @@ This project is the backend for a system that manages appointments, and keeps re
 
 The .json file visible on the main page contains Postman requests you could use to test (note: the Postman tests included within are not working as intended, it is better to run the requests manually)
 
-Running deployment URL: https://hospitalappointmentsystem-1-kg8h.onrender.com/
+Running backend deployment URL: https://hospitalappointmentsystem-1-kg8h.onrender.com/
+Running frontend deployment URL: [https](https://hospitalappointmentsystemfront.onrender.com/)
 
 <h1>ENDPOINTS TABLE</h1>
 

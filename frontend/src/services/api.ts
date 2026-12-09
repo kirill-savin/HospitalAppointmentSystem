@@ -1,6 +1,8 @@
-// Base URL for API calls. Prefer VITE_API_URL; fall back to a relative /api so
-// the app works when served from the same origin as the backend (e.g. Render).
-export const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+// Base URL for API calls. Uses VITE_API_URL if set; otherwise points at the
+// production backend. The /api suffix is normalised so requests always hit
+// /api/appointments, /api/doctors, /api/patients.
+const API_ROOT = import.meta.env.VITE_API_URL || 'https://hospitalappointmentsystem-1-kg8h.onrender.com/api';
+export const API_BASE = API_ROOT.replace(/\/$/, '');
 
 // Generic GET: fetches JSON from apiUrl and returns it typed as T
 export const getData = async <T>(apiUrl: string): Promise<T> => {

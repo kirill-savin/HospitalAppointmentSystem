@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #f2f5f8; color: #202b3c; }
+a { color: #164e83; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+.card { background: #fff; border: 1px solid #d8e0e9; border-radius: 12px; padding: 20px; }
+.badge { padding: 4px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700; }
+input, select, button { padding: 10px 12px; font: inherit; border-radius: 8px; }
+input, select { border: 1px solid #d8e0e9; width: 100%; background: #fff; }
+button { border: 0; background: #164e83; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { background: #eaf2fa; color: #164e83; border: 1px solid #d8e0e9; }
+.grid { display: grid; gap: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e6ebf1; }
+th { color: #526174; font-weight: 700; font-size: .85rem; }
+tr:last-child td { border-bottom: 0; }

@@ -1,0 +1,1 @@
+export const LoadingState = () => <p>Loading...</p>;

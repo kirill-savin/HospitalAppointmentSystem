@@ -1,0 +1,14 @@
+services:
+  # Frontend: Vite/React static site, built from the frontend/ subdirectory.
+  # It will be served at https://<service-name>.onrender.com.
+  - type: web
+    name: hospital-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      # Point the built app at the already-deployed backend API.
+      - key: VITE_API_URL
+        value: https://hospitalappointmentsystem-1-kg8h.onrender.com

@@ -30,8 +30,8 @@ public class DoctorService {
         return doctorRepository.findAll().stream().map(doctorMapper::toResponseModel).toList();
     }
 
-    public DoctorResponseModel findById(Integer id) {
-        return doctorMapper.toResponseModel(getByIdOrThrow(id));
+    public DoctorResponseModel findByUuid(UUID doctorId) {
+        return doctorMapper.toResponseModel(getByUuidOrThrow(doctorId));
     }
 
     @Transactional
@@ -44,15 +44,15 @@ public class DoctorService {
     }
 
     @Transactional
-    public DoctorResponseModel update(Integer id, DoctorRequestModel model) {
-        Doctor doctor = getByIdOrThrow(id);
+    public DoctorResponseModel update(UUID doctorId, DoctorRequestModel model) {
+        Doctor doctor = getByUuidOrThrow(doctorId);
         doctorMapper.updateEntity(doctor, model);
         return doctorMapper.toResponseModel(doctorRepository.save(doctor));
     }
 
     @Transactional
-    public void delete(Integer id) {
-        doctorRepository.delete(getByIdOrThrow(id));
+    public void delete(UUID doctorId) {
+        doctorRepository.delete(getByUuidOrThrow(doctorId));
     }
     
 

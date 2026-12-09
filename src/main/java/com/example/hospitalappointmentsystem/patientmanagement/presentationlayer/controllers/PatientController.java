@@ -11,6 +11,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/patients")
@@ -25,8 +26,8 @@ public class PatientController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PatientResponseModel> getById(@PathVariable Integer id) {
-        return ResponseEntity.ok(patientService.findById(id));
+    public ResponseEntity<PatientResponseModel> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(patientService.findByUuid(id));
     }
 
     @PostMapping
@@ -35,12 +36,12 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PatientResponseModel> update(@PathVariable Integer id, @Valid @RequestBody PatientRequestModel model) {
+    public ResponseEntity<PatientResponseModel> update(@PathVariable UUID id, @Valid @RequestBody PatientRequestModel model) {
         return ResponseEntity.ok(patientService.update(id, model));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         patientService.delete(id);
         return ResponseEntity.noContent().build();
     }

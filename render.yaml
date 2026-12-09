@@ -6,7 +6,7 @@ services:
     runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: dist
     routes:
       # Single-page app: serve index.html for client-side routes on refresh.
       - type: rewrite
@@ -14,5 +14,6 @@ services:
         destination: /index.html
     envVars:
       # Point the built app at the already-deployed backend API.
+      # Must include the /api base path so requests hit /api/appointments etc.
       - key: VITE_API_URL
-        value: https://hospitalappointmentsystem-1-kg8h.onrender.com
+        value: https://hospitalappointmentsystem-1-kg8h.onrender.com/api
